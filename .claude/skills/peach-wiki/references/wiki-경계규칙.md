@@ -6,7 +6,7 @@
 ## 역할 계층
 
 ```
-[검색]  qmd              ← wiki·feature-docs·소스코드 공통 피검색 대상
+[검색]  wiki-index → rg  ← wiki·feature-docs·소스코드 공통 진입
           ↓
 [지도]  docs/wiki/       ← 프로젝트 전체 아키텍처·모듈 간 관계·횡단 개념
           ↓
@@ -41,7 +41,7 @@
 | AGENTS.md 섹션 | 소유 스킬 |
 |---------------|-----------|
 | 공통 원칙, 네이밍, 타입, 보안 | `node-setup-harness` |
-| wiki 참조, wiki 복리 게이트, qmd 인덱스 | `peach-wiki INIT` |
+| wiki 참조, wiki 복리 게이트 | `peach-wiki INIT` |
 | 기능별 가이드, 모듈별 규칙 | 해당 스킬 |
 
 원칙: 자신이 추가한 섹션만 수정하고, 다른 스킬이 추가한 섹션은 건드리지 않는다.

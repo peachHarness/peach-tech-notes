@@ -29,8 +29,6 @@ ls -d .git 2>/dev/null && echo "GIT=true" || echo "GIT=false"
 | true | true | code (우선) | 활성 |
 | false | false | 일반 | 비활성 (wiki는 정상 동작) |
 
-qmd 인덱스명은 세션 시작 시 한 번 선언한다: `QMD_INDEX=$(basename $(pwd))`
-
 ---
 
 ## 2. wiki 저장 위치 (모든 모드 동일)
@@ -64,9 +62,7 @@ qmd 인덱스명은 세션 시작 시 한 번 선언한다: `QMD_INDEX=$(basenam
 | **DRIFT** | "wiki 업데이트해줘", "변경사항 반영" (code 모드 전용) | `references/op-DRIFT-LINT.md` |
 | **LINT** | "wiki 점검", "lint", "정합성 확인" | `references/op-DRIFT-LINT.md` |
 
-qmd 명령·검색 escalation·플랫폼별 embed 옵션이 필요하면 그때만 추가로 읽는다:
-- `references/qmd-가이드.md` — CLI 명령, named index 격리, search/query escalation, Metal 메시지 판정
-- `references/qmd-platform-embedding.md` — M4/M5·Windows CUDA/Vulkan·CPU·WSL2 embed 기준
+필요할 때만 추가로 읽는다:
 - `references/wiki-경계규칙.md` — wiki entities vs `docs/기능별설명` 판단, AGENTS.md 섹션 소유권
 - `references/WIKI-AGENTS-템플릿.md` — INIT 시 WIKI-AGENTS.md 생성 템플릿
 
@@ -76,9 +72,6 @@ qmd 명령·검색 escalation·플랫폼별 embed 옵션이 필요하면 그때�
 
 - **Raw Source는 절대 수정 금지** — 읽기만 (코드, 옵시디언 노트 모두)
 - **`docs/wiki/` 하위에만 쓰기** — LLM 전용 공간
-- **모든 qmd 명령에 `--index "$QMD_INDEX"` 필수** — plain `qmd update/embed`는 다른 인덱스를 오염시킨다
-- **search 우선, query는 폴백** — 위치 파악은 `qmd search`(BM25, M5 실측 0.1~0.4초)로 먼저. search가 0건이거나 동의어·다국어·자연어 "어떻게/왜" 질문이면 `qmd query --no-rerank`로 폴백. rerank는 비싸므로 꼭 필요할 때만 `-C 5`. (상세 근거: `qmd-가이드.md`)
-- **모드별 검색 비중** — code(.git)는 식별자 정확 매칭이 중요해 `search` 비중을 높게, 옵시디언(.obsidian)은 산문 자연어·동의어가 많아 `query` 비중을 높게 둔다.
-- **비차단 qmd 갱신** — `update` 우선, 새 wiki 문서 생성 시에만 `embed`. 실패는 경고만 남기고 작업 계속.
+- **검색은 `wiki-index.md` → `rg`** — 흐름·의도 질문은 `docs/wiki/wiki-index.md`의 한 줄 요약으로 페이지를 고르고 related_files로 원본에 들어간다. 심볼·도메인 명사는 `rg`. 별도 색인 도구를 쓰지 않는다 (2026-10-13 실측으로 벡터 색인 폐기).
 - **복리 효과** — Ingest할수록 교차참조가 깊어지고 Query 품질이 오른다. 단, 자동 축적(INGEST-INCREMENTAL)에는 주기 LINT를 반드시 짝으로 운영한다.
 - **언어**: 한국어 (코드·기술 용어는 영어 유지). 링크: `[[파일명]]`(para) / 파일 경로(code).

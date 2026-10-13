@@ -1,8 +1,8 @@
 # WIKI-AGENTS.md 템플릿
 
 > INIT 시 이 템플릿을 기반으로 `docs/wiki/WIKI-AGENTS.md`를 생성한다.
-> 프로젝트명, 컬렉션명, 모드를 치환하여 적용.
-> 템플릿 버전: 0.2.0
+> 프로젝트명, 모드를 치환하여 적용.
+> 템플릿 버전: 0.3.0
 
 ---
 
@@ -10,7 +10,7 @@
 # WIKI-AGENTS — {프로젝트명} 위키 운영 규칙
 
 > Karpathy LLM Wiki 패턴 기반. 세션 시작 시 이 파일을 먼저 읽는다.
-> 템플릿 버전: 0.2.0
+> 템플릿 버전: 0.3.0
 
 ## 역할 분리
 
@@ -27,14 +27,11 @@
 | Wiki Layer (LLM 소유) | docs/wiki/ |
 | Schema (협력 진화) | docs/wiki/WIKI-AGENTS.md |
 
-## qmd 컬렉션
+## 검색
 
-- 컬렉션명: `{컬렉션명}`
-- URI 접두사: `qmd://{컬렉션명}/`
-- 기본 검색: `qmd --index {컬렉션명} search "키워드" -c {컬렉션명}` (BM25, 빠름)
-- 의미 검색: `qmd --index {컬렉션명} query "질문" -c {컬렉션명} --no-rerank` (필요할 때만)
-- fallback: `qmd --index {컬렉션명} search ...` → `qmd --index {컬렉션명} query ... --no-rerank` → `rg "키워드"`
-- 한 번에 여러 `qmd query`를 동시에 실행하지 않는다 (CPU 경합)
+- 흐름·의도·과거 결정: `docs/wiki/wiki-index.md` 한 줄 요약 → 페이지 → related_files 로 원본 진입
+- 심볼·경로·도메인 명사: `rg`
+- wiki 경로·서술은 힌트다. 현재값은 항상 원본으로 확정한다
 
 ## 오퍼레이션
 
@@ -64,9 +61,7 @@
 
 - Raw Source 절대 수정 금지
 - `docs/wiki/` 하위에만 쓰기
-- qmd search 우선, 의미 검색이 꼭 필요할 때만 qmd query --no-rerank 사용
-- 모든 qmd 명령에 `--index {컬렉션명}` 필수
-- qmd 갱신은 `update` 우선, 새 wiki 문서 생성 시에만 `embed`. 실패는 경고만 남기고 진행 (비차단 — 색인 실패가 개발 흐름을 막지 않는다)
+- 검색은 wiki-index → rg. 별도 색인 도구를 두지 않는다
 - 언어: 한국어 (기술 용어는 영어 유지)
 ```
 
@@ -78,5 +73,4 @@
 |------|----------|----------|
 | `{프로젝트명}` | 프로젝트 디렉토리명 | 옵시디언 |
 | `{raw_source_paths}` | `api/`, `front/`, `docs/` 등 | `0-Inbox/`, `1-Project/`, `2-Area/`, `3-Resource/`, `4-Archive/` |
-| `{컬렉션명}` | qmd 컬렉션명 | `para` |
 | `{drift_status}` | `.git 있음 — 활성` | `.git 없음 — 비활성` |

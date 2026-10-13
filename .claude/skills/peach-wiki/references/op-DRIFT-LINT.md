@@ -1,7 +1,5 @@
 # DRIFT / LINT — 변경 감지·정합성 점검
 
-> `$QMD_INDEX` 미선언 시: `QMD_INDEX=$(basename $(pwd))`로 재선언
-
 ---
 
 ## DRIFT — git 변경 감지 후 위키 갱신
@@ -21,14 +19,9 @@
 
 3. **위키 페이지 업데이트** — 변경 내용 반영, `updated` 날짜 갱신
 
-4. **qmd 반영** (qmd 설치 시):
-   ```bash
-   qmd --index "$QMD_INDEX" update
-   ```
+4. **새 모듈 감지** → 자동 INGEST 제안
 
-5. **새 모듈 감지** → 자동 INGEST 제안
-
-6. **wiki-log.md 기록**
+5. **wiki-log.md 기록**
 
 ---
 

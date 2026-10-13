@@ -4,18 +4,14 @@
 
 트리거: "ingest", "wiki에 추가", "문서화해줘", 파일/모듈 언급
 
-> `$QMD_INDEX` 미선언 시: `QMD_INDEX=$(basename $(pwd))`로 재선언
-
 ---
 
 ## 절차
 
-1. **소스 파악** — `search` 우선, 의미 검색 필요 시 `query --no-rerank` (상세 escalation 기준은 `qmd-가이드.md`):
+1. **소스 파악** — `rg`로 후보를 좁히고 원본을 직접 Read한다:
    ```bash
-   qmd --index "$QMD_INDEX" search "모듈명 또는 키워드" -c "$QMD_INDEX"
-   # 의미 검색이 꼭 필요할 때만
-   qmd --index "$QMD_INDEX" query "질문" -c "$QMD_INDEX" --no-rerank
-   # qmd 미사용 시 직접 파일 Read
+   rg -l -i "모듈명 또는 키워드" api front docs   # 후보 파일
+   git log --format='%h %s' --since=<마지막 wiki 갱신일> -- <모듈 경로>   # 변경 맥락
    ```
 
 2. **요약 확인** — 핵심 3~5줄 요약 후 사람에게 확인
@@ -28,23 +24,12 @@
 4. **concepts/ 업데이트** — 아키텍처 패턴, 도메인 개념 반영
 
 5. **related_files 경로 검증** (code 모드):
-   - qmd URI와 실제 파일 경로가 다를 수 있음 (하이픈 vs dot 등)
    - related_files에 넣기 전 `ls` 또는 `Glob`으로 실제 존재 확인
    - 존재하지 않는 경로는 제외하거나 정확한 경로로 수정
 
 6. **diagrams/ 생성** (필요 시) — Mermaid로 흐름 시각화
 
 7. **wiki-index.md 갱신** + **wiki-log.md 기록**
-
-8. **qmd 반영** (qmd 설치 시) — 상세 명령·플랫폼 옵션은 `qmd-가이드.md` / `qmd-platform-embedding.md`:
-   ```bash
-   qmd --index "$QMD_INDEX" update
-   qmd --index "$QMD_INDEX" embed --max-docs-per-batch 32 --max-batch-mb 32
-   # 정합성 검증 — embed 성공 ≠ 전체 벡터 정합. "differ"가 보이면 embed --force로 마무리
-   qmd --index "$QMD_INDEX" doctor | grep -i "vector sample"
-   ```
-   - 소규모 텍스트 수정: `qmd --index "$QMD_INDEX" update`만
-   - 변경 없으면 실행하지 않음
 
 ## 페이지 형식
 

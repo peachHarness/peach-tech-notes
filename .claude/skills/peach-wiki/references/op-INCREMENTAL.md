@@ -6,8 +6,6 @@
 트리거: "증분 인제스트", 개발 스킬(node-team-dev / node-loop / node-team-e2e) 완료 스텝, `.tmp/wiki-events/` 큐 존재,
 wiki 복리 게이트 대상 경로(프로젝트 로컬 스킬 `.claude/skills/` · `AGENTS.md`/`CLAUDE.md` · `docs/spec/` · hook/설정 파일) 변경 작업의 완료 스텝
 
-> `$QMD_INDEX` 미선언 시: `QMD_INDEX=$(basename $(pwd))`로 재선언
-
 ---
 
 ## 입력 (둘 중 하나)
@@ -21,20 +19,12 @@ wiki 복리 게이트 대상 경로(프로젝트 로컬 스킬 `.claude/skills/`
 1. **변경 목록 dedup** 후 영향받은 wiki 페이지 파악 (`related_files` 역참조 — DRIFT 2단계와 동일)
 2. **해당 entities/concepts 페이지만 갱신** (`updated` 날짜 갱신). 페이지가 없는 신규 모듈은 entities 초안을 생성하고 완료 보고에 "정식 INGEST 권장"을 남긴다. `docs/기능별설명/` 운용 프로젝트에서는 `wiki-경계규칙.md`의 판단표를 따른다 (feature-docs 영역 내용은 링크만)
 3. **wiki-index.md · wiki-log.md 기록**
-4. **qmd 반영 (비차단)**:
-   ```bash
-   # 상태 확인은 named index status로 — 플레인 `qmd doctor`는 기본 index.sqlite를 봐 "no vectors" 오진 유발
-   qmd --index "$QMD_INDEX" status
-   qmd --index "$QMD_INDEX" update
-   # 새 wiki 파일을 생성했을 때만 embed 수행
-   ```
-   실패(SQLITE_READONLY 등) 시 경고만 남기고 인제스트 자체는 완료 처리한다 — 색인 실패가 개발 흐름을 막지 않는다
-5. **wiki events 계측 로그 기록** (아래 §events)
-6. **처리한 큐 파일 정리** — 삭제 또는 `.done` rename
+4. **wiki events 계측 로그 기록** (아래 §events)
+5. **처리한 큐 파일 정리** — 삭제 또는 `.done` rename
 
 ## 멱등성 · 실행 소유권 (loop 중복 방지)
 
-- 이 모드는 변경 모듈 기준 갱신이라 **두 번 실행돼도 결과가 같다** (qmd update도 증분 — 중복 실행은 오염이 아니라 토큰 낭비 수준)
+- 이 모드는 변경 모듈 기준 갱신이라 **두 번 실행돼도 결과가 같다** (중복 실행은 오염이 아니라 토큰 낭비 수준)
 - **실행 소유권은 최외곽 오케스트레이터에 있다**: loop 내부(작업 폴더에 `loop-status.md`가 존재하고 `status: running`)에서는 team-dev/team-e2e가 이 모드를 실행하지 않고 **큐 기록만** 한다. loop 정상 종료 시 runner가 1회 트리거한다. 단독 실행(team-dev 등)일 때만 완료 스텝에서 직접 실행한다
 - 사람 확인 단계 없음 — 본문 병합·모순 정리·pruning은 LINT/DRIFT(사람 트리거)의 몫이다. **자동 축적에는 주기 LINT를 반드시 짝으로 운영한다** (없으면 stale 지식이 틀린 컨텍스트를 주입하는 마이너스 복리)
 
@@ -51,7 +41,7 @@ wiki 복리 게이트 대상 경로(프로젝트 로컬 스킬 `.claude/skills/`
 - `ts`: ISO 시각
 - `run_id`: 작업 단위 식별자
 - `skill`: 이벤트를 남긴 스킬
-- `phase`: `start | finish | ingest | lint | drift | qmd-refresh`
+- `phase`: `start | finish | ingest | lint | drift`
 - `wiki_read`: `yes | no | skipped | n/a`
 - `wiki_hit`: `yes | no | n/a`
 - `wiki_update`: `done | skip | queued | failed | n/a`
