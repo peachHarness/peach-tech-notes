@@ -1,6 +1,6 @@
 # peach-tech-notes - AI 에이전트 가이드
 
-PeachSolution 팀의 **공개 기술 교류 문서 저장소**. 코드·qmd·wiki 없음 — 문서 탐색은 `rg`. 하네스 정본 문서 저장소가 아니며 `peach-harness` 문서를 복제하지 않는다.
+PeachSolution 팀의 **공개 기술 교류 문서 저장소**. 코드·wiki 없음 — 문서 탐색은 `rg`. 하네스 정본 문서 저장소가 아니며 `peach-harness` 문서를 복제하지 않는다.
 
 ## 제외 대상 (공개 저장소 — 넣지 않는다)
 
