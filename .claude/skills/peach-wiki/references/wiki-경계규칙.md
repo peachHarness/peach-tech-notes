@@ -6,7 +6,7 @@
 ## 역할 계층
 
 ```
-[검색]  wiki-index → rg  ← wiki·feature-docs·소스코드 공통 진입
+[검색]  wiki-index      ← wiki·feature-docs·소스코드 공통 진입
           ↓
 [지도]  docs/wiki/       ← 프로젝트 전체 아키텍처·모듈 간 관계·횡단 개념
           ↓

@@ -80,9 +80,8 @@ mkdir -p docs/wiki/{concepts,entities,synthesis,sources,diagrams}
 ```markdown
 ## wiki 참조 (필수)
 코드 생성·분석 전 아래 순서를 따른다.
-1. 흐름·의도·과거 결정은 `docs/wiki/wiki-index.md`의 한 줄 요약으로 페이지를 고르고, 그 페이지의 related_files로 원본에 들어간다
-2. 심볼·경로·도메인 명사는 `rg`로 정의·호출부를 확정한다 (wiki 경로는 힌트일 뿐, 현재값은 원본으로 확정)
-3. `docs/wiki/`가 없으면 기존 방식대로 진행
+1. 흐름·의도·과거 결정은 `docs/wiki/wiki-index.md`로 페이지를 고르고 related_files로 원본에 들어간다. 현재값은 원본으로 확정한다
+2. `docs/wiki/`가 없으면 기존 방식대로 진행
 
 ## wiki 복리 게이트 (필수)
 아래 경로를 수정하는 작업은 완료 전에 wiki 갱신 여부를 판단한다.

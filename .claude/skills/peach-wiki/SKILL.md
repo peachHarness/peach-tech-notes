@@ -72,6 +72,6 @@ ls -d .git 2>/dev/null && echo "GIT=true" || echo "GIT=false"
 
 - **Raw Source는 절대 수정 금지** — 읽기만 (코드, 옵시디언 노트 모두)
 - **`docs/wiki/` 하위에만 쓰기** — LLM 전용 공간
-- **검색은 `wiki-index.md` → `rg`** — 흐름·의도 질문은 `docs/wiki/wiki-index.md`의 한 줄 요약으로 페이지를 고르고 related_files로 원본에 들어간다. 심볼·도메인 명사는 `rg`. 별도 색인 도구를 쓰지 않는다 (2026-10-13 실측으로 벡터 색인 폐기).
+- **검색은 wiki-index로 진입** — 흐름·의도 질문은 `docs/wiki/wiki-index.md`로 페이지를 고르고 related_files로 원본에 들어간다. 심볼·경로는 기본 검색 도구로 찾는다.
 - **복리 효과** — Ingest할수록 교차참조가 깊어지고 Query 품질이 오른다. 단, 자동 축적(INGEST-INCREMENTAL)에는 주기 LINT를 반드시 짝으로 운영한다.
 - **언어**: 한국어 (코드·기술 용어는 영어 유지). 링크: `[[파일명]]`(para) / 파일 경로(code).
