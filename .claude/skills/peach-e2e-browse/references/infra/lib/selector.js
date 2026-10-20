@@ -79,6 +79,7 @@ function collectScenarios(dir) {
     catch { return; }
     entries.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
     for (const e of entries) {
+      if (e.name.startsWith('_')) continue;   // _common·_lib.js·_샘플: e2e.sh collect_scenarios와 같은 제외 규칙
       const full = path.join(cur, e.name);
       if (e.isDirectory())            walk(full);
       else if (e.name.endsWith('.js')) results.push(path.relative(dir, full));

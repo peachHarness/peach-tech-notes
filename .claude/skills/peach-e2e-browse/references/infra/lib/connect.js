@@ -34,10 +34,10 @@ const CONNECT_TIMEOUT_MS = Number(process.env.E2E_ATTACH_TIMEOUT_MS || 10000);
 const LIGHT_MODE_TIMEOUT_MS = 5000;
 
 // e2e 인프라 계약 버전 — e2e.sh 상단 HARNESS_E2E_VERSION과 항상 같은 값으로 함께 갱신한다.
-const HARNESS_E2E_VERSION = '1.2.9';
+const HARNESS_E2E_VERSION = '1.2.10';
 
 // ─── 실패 evidence 수집 ────────────────────────────────────
-// 계약 SoT: peach-e2e-scenario/references/실패-evidence.md
+// 계약 SoT: peach-e2e-browse/references/실패-evidence.md
 // 원칙: 성공은 요약만, 실패 순간만 구조화해 1회 저장. 시나리오 .js는 손대지 않는다.
 // connect()가 page 반환 시 console/network 리스너를 자동 구독해 버퍼에 쌓고,
 // 프로세스가 비정상 종료(uncaughtException/unhandledRejection/exit!=0)하면 자동 flush 한다.

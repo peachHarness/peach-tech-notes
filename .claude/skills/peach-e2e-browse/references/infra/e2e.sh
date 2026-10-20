@@ -4,7 +4,7 @@
 # HARNESS_E2E_VERSION: e2e 인프라(e2e.sh + lib/connect.js + lib/run-scenario.js) 계약 버전.
 # peach-e2e-browse 셋업 절차(references/셋업-배포.md)가 배포하는 인프라가 의미 있게 바뀔 때만 올린다(connect.js의 같은 상수와 함께 갱신).
 # scenario/suite 실행 게이트가 이 값을 읽어 기대 버전보다 낮으면 실행을 멈추고 셋업 절차로 갱신한다.
-HARNESS_E2E_VERSION="1.2.9"
+HARNESS_E2E_VERSION="1.2.10"
 #
 # 사용법: ./e2e.sh <command> [args]
 #
@@ -166,9 +166,9 @@ else:
   echo "🎯 ${tab_index}번 탭: ${tab_title}"
 }
 
-# 시나리오 목록 수집
+# 시나리오 목록 수집 — `_` 접두 파일·폴더(_common·_lib.js·_샘플)는 헬퍼·샘플이라 목록·번호·all에서 뺀다(경로 직접 지정은 실행된다)
 collect_scenarios() {
-  find "$SCENARIOS_DIR" -name "*.js" -type f 2>/dev/null | sort
+  find "$SCENARIOS_DIR" -name "_*" -prune -o -type f -name "*.js" -print 2>/dev/null | sort
 }
 
 print_scenarios() {
@@ -658,7 +658,7 @@ cmd_record() {
   echo ""
   echo "💡 녹화 완료 후:"
   echo "   1. 생성된 코드를 복사"
-  echo "   2. Claude Code에서 /peach-e2e-scenario create 스킬에 전달"
+  echo "   2. Claude Code에서 /peach-e2e-browse create 로 전달"
   echo "   3. CDP 시나리오 파일로 자동 변환"
   echo ""
 
@@ -709,7 +709,7 @@ Commands:
   또는
   4. ./e2e.sh run --tab 1 1              1번 탭에서 1번 시나리오 실행
   또는
-  3. ./e2e.sh record [URL]               녹화 → /peach-e2e-scenario create로 변환
+  3. ./e2e.sh record [URL]               녹화 → /peach-e2e-browse create로 변환
 
 playwright-cli CDP 래퍼:
   ./e2e/tools/pwc.sh <command>   playwright-cli --config=~/.playwright/cli.config.json 래퍼
@@ -718,8 +718,7 @@ playwright-cli CDP 래퍼:
       ./e2e/tools/pwc.sh eval "document.title"
 
 Claude Code 스킬:
-  /peach-e2e-browse       AI가 현재 탭 탐색/디버깅
-  /peach-e2e-scenario     단위 시나리오·통합 suite 생성/실행/자동수정
+  /peach-e2e-browse       AI가 현재 탭 탐색/디버깅, 단위 시나리오·통합 suite 생성/실행/자동수정
 EOF
 }
 
