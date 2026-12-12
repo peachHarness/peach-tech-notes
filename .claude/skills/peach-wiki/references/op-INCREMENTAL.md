@@ -3,7 +3,7 @@
 > 자동 트리거 전용 경량 경로. INGEST(전량 스캔 + 사람 확인)와 달리 **사람 확인 없이 변경분만** 처리한다.
 > **code 모드 전용.** 개발 사이클 안에서 wiki 축적을 자동으로 잇는 것이 목적이다 (복리 루프의 축적 담당).
 
-트리거: "증분 인제스트", 개발 스킬(node-team-dev / node-loop / node-team-e2e) 완료 스텝, `.tmp/wiki-events/` 큐 존재,
+트리거: "증분 인제스트", 개발 스킬(node-team-dev / node-team-e2e) 완료 스텝, `.tmp/wiki-events/` 큐 존재,
 wiki 복리 게이트 대상 경로(프로젝트 로컬 스킬 `.claude/skills/` · `AGENTS.md`/`CLAUDE.md` · `docs/spec/` · hook/설정 파일) 변경 작업의 완료 스텝
 
 ---
@@ -11,7 +11,7 @@ wiki 복리 게이트 대상 경로(프로젝트 로컬 스킬 `.claude/skills/`
 ## 입력 (둘 중 하나)
 
 1. 호출 시 전달받은 변경 모듈/파일 목록
-2. `.tmp/wiki-events/*.jsonl` 큐 — loop runner·개발 스킬 완료 스텝이 기록. 여러 파일이면 전부 읽어 **모듈 기준으로 dedup**
+2. `.tmp/wiki-events/*.jsonl` 큐 — 개발 스킬 완료 스텝이 기록. 여러 파일이면 전부 읽어 **모듈 기준으로 dedup**
 3. wiki 복리 게이트 대상 경로의 staged/변경 파일 목록 — 커밋 직전 게이트 판단에서 넘어온 경우
 
 ## 절차
@@ -22,10 +22,9 @@ wiki 복리 게이트 대상 경로(프로젝트 로컬 스킬 `.claude/skills/`
 4. **wiki events 계측 로그 기록** (아래 §events)
 5. **처리한 큐 파일 정리** — 삭제 또는 `.done` rename
 
-## 멱등성 · 실행 소유권 (loop 중복 방지)
+## 멱등성
 
 - 이 모드는 변경 모듈 기준 갱신이라 **두 번 실행돼도 결과가 같다** (중복 실행은 오염이 아니라 토큰 낭비 수준)
-- **실행 소유권은 최외곽 오케스트레이터에 있다**: loop 내부(작업 폴더에 `loop-status.md`가 존재하고 `status: running`)에서는 team-dev/team-e2e가 이 모드를 실행하지 않고 **큐 기록만** 한다. loop 정상 종료 시 runner가 1회 트리거한다. 단독 실행(team-dev 등)일 때만 완료 스텝에서 직접 실행한다
 - 사람 확인 단계 없음 — 본문 병합·모순 정리·pruning은 LINT/DRIFT(사람 트리거)의 몫이다. **자동 축적에는 주기 LINT를 반드시 짝으로 운영한다** (없으면 stale 지식이 틀린 컨텍스트를 주입하는 마이너스 복리)
 
 ## events — wiki 계측 로그

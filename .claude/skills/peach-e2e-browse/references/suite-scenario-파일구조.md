@@ -37,7 +37,7 @@ e2e/스윗/
 ```
 e2e/fixtures/
 ├── README.md                    # 색인: 경로 | 내용 | 화면으로 못 하는 이유
-└── {대상}/{동작}.{ext}           # 화면으로 못 하는 준비·정리만 (references/fixture-스크립트.md)
+└── {루트}/{모듈폴더}/{동작}.{ext}  # 화면으로 못 하는 준비·정리만, 루트·모듈폴더는 시나리오와 같다 (references/fixture-스크립트.md)
 ```
 
 예시 (모듈 기반 — 소스 `api|front/src/modules*/`):

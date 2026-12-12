@@ -36,11 +36,11 @@
 
 ## AGENTS.md 섹션 소유권 (충돌 방지)
 
-`node-setup-harness`와 `peach-wiki INIT`은 같은 AGENTS.md를 수정하므로 소유권을 분리한다.
+프로젝트가 공통 규칙을 관리하고 `peach-wiki INIT`은 wiki 섹션을 관리한다.
 
-| AGENTS.md 섹션 | 소유 스킬 |
+| AGENTS.md 섹션 | 관리 주체 |
 |---------------|-----------|
-| 공통 원칙, 네이밍, 타입, 보안 | `node-setup-harness` |
+| 공통 원칙, 네이밍, 타입, 보안 | 대상 프로젝트 |
 | wiki 참조, wiki 복리 게이트 | `peach-wiki INIT` |
 | 기능별 가이드, 모듈별 규칙 | 해당 스킬 |
 
